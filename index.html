@@ -4,82 +4,230 @@
   <meta charset="UTF-8">
   <link rel="canonical" href="https://kkforger.com/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>KKForger</title>
-  <meta name="description" content="Official site of KKForger. Home of AIO Tracker and other Android apps.">
-  <link rel="icon" type="image/png" href="/LOGO_Without_Text_512x512_v1.png">
-  <meta property="og:title" content="KKForger">
-  <meta property="og:description" content="Official site of KKForger. Home of AIO Tracker and other Android apps.">
+  <title>KKForger — Independent Android Apps | AIO Tracker</title>
+  <meta name="description" content="Official site of KKForger, an independent Android app studio. Home of AIO Tracker — an offline-first universal media, watchlist, and habit tracker.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#090A0F">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="512x512" href="/LOGO_Without_Text_512x512_v1.png">
+  <link rel="apple-touch-icon" href="/LOGO_Without_Text_512x512_v1.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta property="og:site_name" content="KKForger">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kkforger.com/">
+  <meta property="og:title" content="KKForger — Independent Android Apps | AIO Tracker">
+  <meta property="og:description" content="Official site of KKForger, an independent Android app studio. Home of AIO Tracker — an offline-first universal media, watchlist, and habit tracker.">
   <meta property="og:image" content="https://kkforger.com/og_image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="KKForger — Independent Android Apps">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="KKForger">
-  <meta name="twitter:description" content="Official site of KKForger. Home of AIO Tracker and other Android apps.">
+  <meta name="twitter:title" content="KKForger — Independent Android Apps | AIO Tracker">
+  <meta name="twitter:description" content="Official site of KKForger, an independent Android app studio. Home of AIO Tracker — an offline-first universal media, watchlist, and habit tracker.">
   <meta name="twitter:image" content="https://kkforger.com/og_image.png">
+  <meta name="twitter:image:alt" content="KKForger — Independent Android Apps">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://kkforger.com/#organization",
+        "name": "KKForger",
+        "alternateName": "KKForger Apps",
+        "url": "https://kkforger.com/",
+        "email": "kkforger@gmail.com",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://kkforger.com/LOGO_Without_Text_512x512_v1.png",
+          "width": 512,
+          "height": 512
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://kkforger.com/#website",
+        "url": "https://kkforger.com/",
+        "name": "KKForger",
+        "description": "Official site of KKForger. Home of AIO Tracker and other independent Android apps.",
+        "publisher": {
+          "@id": "https://kkforger.com/#organization"
+        },
+        "inLanguage": "en"
+      }
+    ]
+  }
+  </script>
   <style>
     :root {
-      --bg: #090B10;
-      --card-bg: #131722;
-      --card-border: #1E2638;
+      --bg: #090A0F;
+      --card-bg: #121520;
+      --card-border: rgba(148, 163, 184, 0.14);
+      --card-border-hover: rgba(99, 102, 241, 0.5);
       --text: #F8FAFC;
       --text-muted: #94A3B8;
-      --primary: #4F46E5;
+      --primary: #6366F1;
       --primary-light: #818CF8;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 75% 50% at 50% -10%, rgba(99, 102, 241, 0.22), transparent 68%),
+        radial-gradient(ellipse 45% 35% at 85% 90%, rgba(6, 182, 212, 0.12), transparent 70%);
       color: var(--text);
       min-height: 100vh;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
       padding: 32px 16px;
+      line-height: 1.5;
     }
     .card {
-      max-width: 520px;
+      max-width: 540px;
       width: 100%;
-      background: var(--card-bg);
+      background: linear-gradient(165deg, rgba(23, 27, 42, 0.92), rgba(18, 21, 32, 0.96));
       border: 1px solid var(--card-border);
-      border-radius: 16px;
-      padding: 48px 40px;
+      border-radius: 24px;
+      padding: 48px 36px 36px;
       text-align: center;
+      box-shadow:
+        0 28px 60px -15px rgba(0, 0, 0, 0.65),
+        0 0 40px -12px rgba(99, 102, 241, 0.2);
     }
     .logo {
-      width: 220px;
+      width: 210px;
       height: auto;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
-    .tagline { color: var(--text-muted); font-size: 15px; margin-bottom: 32px; }
+    .tagline {
+      color: var(--text-muted);
+      font-size: 15.5px;
+      font-weight: 500;
+      margin-bottom: 30px;
+    }
+    .section-label {
+      text-align: left;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
     .app {
       display: flex;
       align-items: center;
       gap: 16px;
       text-align: left;
-      background: rgba(255, 255, 255, 0.03);
+      background: rgba(255, 255, 255, 0.035);
       border: 1px solid var(--card-border);
-      border-radius: 12px;
-      padding: 16px;
+      border-radius: 16px;
+      padding: 16px 18px;
       text-decoration: none;
       color: var(--text);
-      transition: background 0.2s;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    .app:hover { background: rgba(255, 255, 255, 0.07); }
-    .app img { width: 48px; height: 48px; border-radius: 12px; }
-    .app-name { font-weight: 700; font-size: 15px; }
-    .app-desc { color: var(--text-muted); font-size: 13px; margin-top: 2px; }
+    .app:hover {
+      background: rgba(99, 102, 241, 0.09);
+      border-color: var(--card-border-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px -10px rgba(99, 102, 241, 0.35);
+    }
+    .app:focus-visible,
+    .card-footer a:focus-visible {
+      outline: 2px solid var(--primary-light);
+      outline-offset: 3px;
+      border-radius: 8px;
+    }
+    .app img {
+      width: 52px;
+      height: 52px;
+      border-radius: 13px;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(99, 102, 241, 0.35);
+    }
+    .app-body { flex: 1; min-width: 0; }
+    .app-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .app-name { font-weight: 700; font-size: 16px; color: #FFFFFF; }
+    .app-pill {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      color: #34D399;
+      border: 1px solid rgba(16, 185, 129, 0.32);
+    }
+    .app-desc { color: var(--text-muted); font-size: 13.5px; margin-top: 4px; }
+    .app-arrow {
+      color: var(--text-muted);
+      flex-shrink: 0;
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+    .app:hover .app-arrow {
+      transform: translateX(3px);
+      color: #FFFFFF;
+    }
+    .card-footer {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--card-border);
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+    }
+    .card-footer a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.2s ease;
+    }
+    .card-footer a:hover { color: #FFFFFF; }
+    @media (max-width: 480px) {
+      .card { padding: 36px 22px 28px; }
+      .logo { width: 176px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .app, .app-arrow { transition: none; }
+      .app:hover { transform: none; }
+    }
   </style>
 </head>
 <body>
-  <div class="card">
-    <img src="/White_LOGO_Transparent_2000x2000_v1.png" alt="KKForger logo" class="logo">
-    <p class="tagline">Independent Android apps, built with care.</p>
+  <main class="card">
+    <img src="/White_LOGO_Transparent_2000x2000_v1.png" alt="KKForger logo" class="logo" width="210" height="210">
+    <h1 class="tagline">Independent Android apps, built with care.</h1>
+    <div class="section-label">Featured App</div>
     <a class="app" href="/aio-tracker/">
-      <img src="/aio-tracker/icon-512.png" alt="AIO Tracker icon">
-      <div>
-        <div class="app-name">AIO Tracker</div>
-        <div class="app-desc">Universal media, watchlist and habit tracker for Android</div>
+      <img src="/aio-tracker/icon-512.png" alt="AIO Tracker icon" width="52" height="52">
+      <div class="app-body">
+        <div class="app-top">
+          <div class="app-name">AIO Tracker</div>
+          <span class="app-pill">Android</span>
+        </div>
+        <div class="app-desc">Universal media, watchlist and habit tracker — offline-first</div>
       </div>
+      <svg class="app-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
     </a>
-  </div>
+    <footer class="card-footer">
+      <a href="/aio-tracker/">AIO Tracker</a>
+      <a href="/aio-tracker/privacy.html">Privacy</a>
+      <a href="/aio-tracker/terms.html">Terms</a>
+      <a href="mailto:kkforger@gmail.com">kkforger@gmail.com</a>
+    </footer>
+  </main>
 </body>
 </html>

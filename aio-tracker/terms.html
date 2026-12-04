@@ -4,20 +4,86 @@
   <meta charset="UTF-8">
   <link rel="canonical" href="https://kkforger.com/aio-tracker/terms.html">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" type="image/png" href="icon-512.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+  <link rel="apple-touch-icon" href="icon-512.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <title>Terms of Service - AIO Tracker</title>
+  <title>Terms of Service — AIO Tracker by KKForger</title>
+  <meta name="description" content="Terms of Service for AIO Tracker on Android. Covers Google Play Billing plans, 24h Rewarded Pass, SAF backups, Trakt API v2, and DMCA contact.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#090A0F">
+  <meta property="og:site_name" content="KKForger">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kkforger.com/aio-tracker/terms.html">
+  <meta property="og:title" content="Terms of Service — AIO Tracker by KKForger">
+  <meta property="og:description" content="Official Terms of Service for AIO Tracker on Android: Google Play subscriptions, Lifetime Supporter, 24h Rewarded Pro Pass, SAF backups, and Trakt API v2.">
+  <meta property="og:image" content="https://kkforger.com/aio-tracker/icon-512.png">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <meta property="og:image:alt" content="AIO Tracker app icon">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Terms of Service — AIO Tracker">
+  <meta name="twitter:description" content="Terms of Service for AIO Tracker on Android: Google Play Billing, 24h Rewarded Pro Pass, SAF backups, and Trakt API v2.">
+  <meta name="twitter:image" content="https://kkforger.com/aio-tracker/icon-512.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://kkforger.com/aio-tracker/terms.html#webpage",
+        "url": "https://kkforger.com/aio-tracker/terms.html",
+        "name": "Terms of Service — AIO Tracker by KKForger",
+        "description": "Official Terms of Service for AIO Tracker (com.kkforger.apps.aiotracker) covering permitted use, Google Play Billing, 24h Rewarded Pro Pass, SAF backups, and Trakt API v2.",
+        "dateModified": "2026-12-04",
+        "inLanguage": "en",
+        "publisher": {
+          "@type": "Organization",
+          "name": "KKForger",
+          "url": "https://kkforger.com/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://kkforger.com/aio-tracker/terms.html#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "KKForger",
+            "item": "https://kkforger.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "AIO Tracker",
+            "item": "https://kkforger.com/aio-tracker/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Terms of Service",
+            "item": "https://kkforger.com/aio-tracker/terms.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <style>
     :root {
-      --primary: #4F46E5;
-      --bg: #0F172A;
-      --card-bg: #1E293B;
+      --primary: #6366F1;
+      --primary-light: #818CF8;
+      --bg: #090A0F;
+      --surface: #121520;
+      --surface-elevated: #171B2A;
       --text: #F8FAFC;
       --text-muted: #94A3B8;
-      --border: #334155;
+      --border: rgba(148, 163, 184, 0.14);
       --accent: #10B981;
     }
     * {
@@ -28,54 +94,164 @@
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 75% 40% at 50% -10%, rgba(99, 102, 241, 0.2), transparent 68%),
+        radial-gradient(ellipse 45% 28% at 85% 15%, rgba(6, 182, 212, 0.1), transparent 70%);
       color: var(--text);
-      line-height: 1.65;
-      padding: 32px 16px;
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(9, 10, 15, 0.78);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+    }
+    nav {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-size: 18px;
+      font-weight: 800;
+      color: #FFFFFF;
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+    .brand-img {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.45);
+    }
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover,
+    .nav-links a[aria-current="page"] {
+      color: #FFFFFF;
+    }
+    .nav-cta {
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(99, 102, 241, 0.16);
+      border: 1px solid rgba(99, 102, 241, 0.4);
+      color: #C7D2FE !important;
+    }
+    .nav-cta:hover {
+      background: rgba(99, 102, 241, 0.28);
+      color: #FFFFFF !important;
+    }
+    .page-shell {
+      padding: 36px 20px 56px;
     }
     .container {
-      max-width: 800px;
+      max-width: 820px;
       margin: 0 auto;
-      background: var(--card-bg);
+      background: linear-gradient(165deg, rgba(23, 27, 42, 0.92), rgba(18, 21, 32, 0.98));
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 40px 32px;
-      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+      border-radius: 22px;
+      padding: 40px 36px;
+      box-shadow: 0 24px 50px -15px rgba(0, 0, 0, 0.65);
     }
     header {
       border-bottom: 1px solid var(--border);
       padding-bottom: 24px;
-      margin-bottom: 32px;
+      margin-bottom: 28px;
+    }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
     }
     .badge {
       display: inline-block;
-      background: rgba(79, 70, 229, 0.2);
-      color: #818CF8;
-      border: 1px solid rgba(79, 70, 229, 0.4);
+      background: rgba(99, 102, 241, 0.16);
+      color: #C7D2FE;
+      border: 1px solid rgba(99, 102, 241, 0.38);
       padding: 4px 12px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
-      letter-spacing: 0.5px;
-      margin-bottom: 12px;
+      letter-spacing: 0.05em;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .back-link:hover {
+      color: #FFFFFF;
     }
     h1 {
-      font-size: 28px;
+      font-size: clamp(24px, 3.5vw, 30px);
       font-weight: 800;
       color: #FFFFFF;
-      margin-bottom: 8px;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
     }
     .meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px 18px;
+      background: rgba(9, 10, 15, 0.5);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
       color: var(--text-muted);
-      font-size: 14px;
+      font-size: 13.5px;
+    }
+    .meta-item strong {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+    .meta-item span {
+      color: #F8FAFC;
+      font-weight: 600;
     }
     section {
       margin-bottom: 28px;
     }
     h2 {
-      font-size: 19px;
+      font-size: 18.5px;
       font-weight: 700;
-      color: #E2E8F0;
+      color: #FFFFFF;
       margin-bottom: 10px;
+      letter-spacing: -0.01em;
     }
     p, ul {
       color: #CBD5E1;
@@ -91,126 +267,102 @@
     strong {
       color: #FFFFFF;
     }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.86em;
+      background: rgba(99, 102, 241, 0.14);
+      color: #C7D2FE;
+      padding: 2px 6px;
+      border-radius: 6px;
+      word-break: break-word;
+    }
     a {
-      color: #818CF8;
+      color: #A5B4FC;
       text-decoration: none;
     }
     a:hover {
       text-decoration: underline;
     }
+    a:focus-visible {
+      outline: 2px solid var(--primary-light);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
     footer {
       border-top: 1px solid var(--border);
       padding-top: 24px;
       margin-top: 32px;
-      text-align: center;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
       color: var(--text-muted);
       font-size: 13px;
     }
-  
-    nav {
-      max-width: 800px;
-      margin: 0 auto 28px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 18px;
-      font-weight: 800;
-      color: #FFFFFF;
-      text-decoration: none;
-    }
-    .brand-img {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.4);
-    }
-    .nav-links {
-      display: flex;
-      gap: 16px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-    .nav-links a {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 13.5px;
-      font-weight: 600;
-      transition: color 0.2s;
-    }
-    .nav-links a:hover {
-      color: #FFFFFF;
-    }
     .footer-links {
       display: flex;
-      gap: 20px;
-      justify-content: center;
+      gap: 18px;
       flex-wrap: wrap;
-      margin-top: 8px;
     }
     .footer-links a {
       color: var(--text-muted);
       text-decoration: none;
+      font-weight: 600;
     }
     .footer-links a:hover {
       color: #FFFFFF;
     }
-      .header-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
+    @media (max-width: 600px) {
+      .page-shell {
+        padding: 22px 14px 40px;
+      }
+      .container {
+        padding: 26px 20px;
+      }
+      .nav-links {
+        gap: 10px 14px;
+      }
     }
-    .header-top .badge {
-      margin-bottom: 0;
-    }
-    .back-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      color: var(--text-muted);
-      font-size: 13px;
-      font-weight: 600;
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-    .back-link:hover {
-      color: #FFFFFF;
+    @media print {
+      body { background: #FFFFFF; color: #0F172A; }
+      .nav-wrap, .back-link { display: none; }
+      .container { box-shadow: none; border: none; padding: 0; background: #FFFFFF; }
+      h1, h2, strong { color: #0F172A; }
+      p, ul, li { color: #334155; }
     }
   </style>
 </head>
 <body>
-  <nav>
-    <a href="index.html" class="brand">
-      <img src="icon-512.png" alt="AIO Tracker logo" class="brand-img">
-      AIO Tracker
-    </a>
-    <div class="nav-links">
-      <a href="index.html">Home</a>
-      <a href="privacy.html">Privacy Policy</a>
-      <a href="terms.html">Terms of Service</a>
-      <a href="mailto:kkforger@gmail.com">Contact</a>
-    </div>
-  </nav>
+  <div class="nav-wrap">
+    <nav aria-label="Primary navigation">
+      <a href="./" class="brand">
+        <img src="icon-512.png" alt="AIO Tracker logo" class="brand-img" width="34" height="34">
+        AIO Tracker
+      </a>
+      <div class="nav-links">
+        <a href="./">Home</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html" aria-current="page">Terms of Service</a>
+        <a href="mailto:kkforger@gmail.com">Contact</a>
+        <a href="https://play.google.com/store/apps/details?id=com.kkforger.apps.aiotracker" class="nav-cta" target="_blank" rel="noopener noreferrer">Google Play</a>
+      </div>
+    </nav>
+  </div>
 
-  <div class="container">
+  <div class="page-shell">
+  <main class="container">
         <header>
       <div class="header-top">
         <span class="badge">OFFICIAL TERMS OF SERVICE</span>
-        <a href="index.html" class="back-link">&larr; Back to Home</a>
+        <a href="./" class="back-link">&larr; Back to Home</a>
       </div>
       <h1>Terms of Service for AIO Tracker</h1>
       <div class="meta">
-        <strong>App:</strong> AIO Tracker (<code>com.kkforger.apps.aiotracker</code>)<br>
-        <strong>Developer:</strong> KKForger<br>
-        <strong>Effective Date:</strong> November 10, 2026<br>
-        <strong>Contact:</strong> kkforger@gmail.com
+        <div class="meta-item"><strong>App</strong><span>AIO Tracker (<code>com.kkforger.apps.aiotracker</code>)</span></div>
+        <div class="meta-item"><strong>Developer</strong><span>KKForger Apps</span></div>
+        <div class="meta-item"><strong>Effective Date</strong><span>December 4, 2026</span></div>
+        <div class="meta-item"><strong>Contact</strong><span><a href="mailto:kkforger@gmail.com">kkforger@gmail.com</a></span></div>
       </div>
     </header>
 
@@ -221,43 +373,45 @@
 
     <section>
       <h2>2. Permitted Use</h2>
-      <p>AIO Tracker is provided for personal, non-commercial media and task tracking. You may use the App to track entertainment media (movies, TV shows, anime, books, video games) and manage personal lists.</p>
+      <p>AIO Tracker is provided for personal, non-commercial media and task tracking. You may use the App to track entertainment media (movies, TV shows, short dramas, books, video games) and manage personal lists.</p>
     </section>
 
     <section>
       <h2>3. Subscriptions & In-App Purchases (Google Play Billing)</h2>
       <ul>
-        <li><strong>Billing:</strong> Subscriptions (Monthly Pass and Annual Super-Pass) and one-time purchases (Lifetime Supporter and Supporter Tip Jar donations) are billed through your Google Play account.</li>
+        <li><strong>Billing:</strong> Subscriptions (Monthly Pass <code>aio_tracker_pro_monthly</code> and Annual Super-Pass <code>aio_tracker_pro_yearly</code>) and one-time purchases (Lifetime Supporter <code>aio_tracker_pro_lifetime</code> and Supporter Tip Jar donations) are billed through your Google Play account.</li>
         <li><strong>7-Day Free Trial:</strong> If you start a 7-day free trial on the Annual Super-Pass, your trial automatically converts to a paid annual subscription unless canceled at least 24 hours before the trial ends.</li>
         <li><strong>Cancellation:</strong> You can manage or cancel your subscription at any time in the Google Play Store app under <strong>Profile &rarr; Payments &amp; subscriptions &rarr; Subscriptions</strong>.</li>
         <li><strong>Lifetime Supporter:</strong> The Lifetime Supporter plan and cumulative donations reaching &ge; &#8377;1,999 grant non-consumable, permanent access to Pro features.</li>
+        <li><strong>24-Hour Rewarded Pro Pass:</strong> Watching a complete rewarded ad unlocks a 24-hour Pro pass validated with device-bound HMAC signatures and monotonic clock anti-rollback checks; modified builds or manipulated system clocks invalidate temporary passes.</li>
       </ul>
     </section>
 
     <section>
-      <h2>4. User Data & Device Backups</h2>
-      <p>AIO Tracker operates as an offline-first application with optional user-controlled Google Account and local device backup. You are responsible for maintaining backups of your library before uninstalling the App, wiping your device, or switching phones.</p>
+      <h2>4. User Data &amp; Device Backups</h2>
+      <p>AIO Tracker operates as an offline-first application with optional Storage Access Framework (SAF) Folder Auto-Sync, Android Auto Backup, and manual JSON/CSV exports. You are responsible for maintaining backups of your library before uninstalling the App, wiping your device, or switching phones.</p>
     </section>
 
     <section>
-      <h2>5. Disclaimer of Warranties & Limitation of Liability</h2>
-      <p>The App is provided "AS IS" and "AS AVAILABLE" without warranties of any kind. KKForger does not warrant that the metadata fetched from third-party APIs (such as TMDB or TVmaze) will always be complete, uninterrupted, or error-free.</p>
+      <h2>5. Third-Party Metadata APIs &amp; Disclaimer of Warranty</h2>
+      <p>The App is provided "AS IS" and "AS AVAILABLE" without warranties of any kind. AIO Tracker connects to the read-only public Trakt API v2 metadata service to look up movie and TV show details without user login, and operates no metadata servers of its own. AIO Tracker uses Trakt but is not endorsed or certified by Trakt; all third-party metadata, images, and schedules are provided &ldquo;as is&rdquo; and remain the property of their respective owners.</p>
     </section>
 
     <section>
-      <h2>6. Contact Us</h2>
-      <p>If you have any questions concerning these Terms of Service, please contact us at <a href="mailto:kkforger@gmail.com">kkforger@gmail.com</a>.</p>
+      <h2>6. Regional Compliance &amp; DMCA Contact</h2>
+      <p>AIO Tracker is published by KKForger Apps for use in countries and regions enabled on Google Play; Google Play handles regional billing, taxes, and consumer cancellation/refund mechanisms as merchant of record. The App does not host, stream, mirror, or distribute media files or pirated links. Copyright, trademark, or DMCA notices and general questions may be sent to <a href="mailto:kkforger@gmail.com">kkforger@gmail.com</a>.</p>
     </section>
 
         <footer>
       <div>&copy; 2026 KKForger. All rights reserved.</div>
       <div class="footer-links">
-        <a href="index.html">Home</a>
+        <a href="./">Home</a>
         <a href="privacy.html">Privacy Policy</a>
         <a href="terms.html">Terms of Service</a>
         <a href="mailto:kkforger@gmail.com">Developer Support</a>
       </div>
     </footer>
+  </main>
   </div>
 </body>
 </html>
