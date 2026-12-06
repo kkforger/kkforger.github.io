@@ -271,6 +271,30 @@
       color: #FFFFFF;
     }
 
+    .nav-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      border: 1px solid var(--card-border);
+      background: rgba(255, 255, 255, 0.04);
+      color: #FFFFFF;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .nav-toggle:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: var(--card-border-hover);
+    }
+
+    .nav-toggle:focus-visible {
+      outline: 2px solid var(--primary-light);
+      outline-offset: 2px;
+    }
+
     /* Hero Split Layout */
     .hero {
       padding: 64px 0 44px;
@@ -621,7 +645,7 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 18px;
     }
 
@@ -665,7 +689,7 @@
     /* Migration + Pro Split */
     .split-panel {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
       gap: 20px;
       margin-top: 12px;
     }
@@ -886,11 +910,22 @@
       color: #FFFFFF;
     }
 
-    @media (max-width: 860px) {
+    @media (max-width: 1024px) {
+      .hero {
+        gap: 28px;
+        padding: 48px 0 36px;
+      }
+
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 900px) {
       .hero {
         grid-template-columns: 1fr;
-        padding: 40px 0 28px;
-        gap: 30px;
+        padding: 36px 0 28px;
+        gap: 28px;
       }
 
       .hero-copy {
@@ -902,20 +937,129 @@
       .trust-row {
         justify-content: center;
       }
+
+      .preview-shell {
+        width: 100%;
+        max-width: 560px;
+        margin: 0 auto;
+      }
     }
 
-    @media (max-width: 520px) {
+    @media (max-width: 720px) {
+      .nav-toggle {
+        display: inline-flex;
+      }
+
+      .nav-links {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        padding-top: 10px;
+        border-top: 1px solid rgba(148, 163, 184, 0.12);
+      }
+
+      .nav-links[hidden] {
+        display: none;
+      }
+
+      .nav-links a {
+        padding: 11px 10px;
+        border-radius: 10px;
+        font-size: 14.5px;
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+      }
+
+      .nav-links a:hover {
+        background: rgba(255, 255, 255, 0.05);
+      }
+
+      .cta-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 28px 22px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .categories-bar {
+        margin-bottom: 40px;
+        padding: 16px;
+      }
+
+      .section {
+        padding: 32px 0;
+        scroll-margin-top: 74px;
+      }
+
+      .panel-box {
+        padding: 22px 18px;
+      }
+
+      .faq-item {
+        padding: 16px 18px;
+      }
+
+      .faq-item summary {
+        min-height: 44px;
+      }
+
+      .footer-links {
+        gap: 8px 16px;
+      }
+
+      .footer-links a {
+        padding: 8px 2px;
+      }
+    }
+
+    @media (max-width: 560px) {
       .pricing-pills {
         grid-template-columns: 1fr;
         gap: 14px;
       }
 
-      .nav-links {
-        gap: 10px 14px;
+      .cta-group {
+        width: 100%;
       }
 
-      .cta-banner {
-        padding: 26px 20px;
+      .cta-group .btn,
+      .cta-banner .btn {
+        width: 100%;
+        min-height: 48px;
+      }
+    }
+
+    @media (max-width: 390px) {
+      .preview-shell {
+        padding: 16px;
+        border-radius: 20px;
+      }
+
+      .mock-metrics {
+        gap: 6px;
+      }
+
+      .metric-box {
+        padding: 8px 4px;
+      }
+
+      .metric-box b {
+        font-size: 13px;
+      }
+
+      .metric-box span {
+        font-size: 10px;
       }
     }
 
@@ -941,7 +1085,10 @@
         <img src="icon-512.png" alt="AIO Tracker Logo" class="brand-img" width="36" height="36">
         AIO Tracker
       </a>
-      <div class="nav-links">
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <div class="nav-links" id="primary-nav">
         <a href="#features">Features</a>
         <a href="#migrate">Import &amp; Pro</a>
         <a href="#faq">FAQ</a>
@@ -1201,5 +1348,41 @@
       </div>
     </footer>
   </main>
+  <script>
+    (function () {
+      var btn = document.querySelector('.nav-toggle');
+      var nav = document.getElementById('primary-nav');
+      if (!btn || !nav) return;
+      var mq = window.matchMedia('(max-width: 720px)');
+      function sync() {
+        if (mq.matches) {
+          nav.hidden = btn.getAttribute('aria-expanded') !== 'true';
+        } else {
+          nav.hidden = false;
+          btn.setAttribute('aria-expanded', 'false');
+        }
+      }
+      btn.addEventListener('click', function () {
+        var open = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', String(!open));
+        nav.hidden = open;
+      });
+      nav.addEventListener('click', function (e) {
+        if (e.target.closest('a') && mq.matches) {
+          btn.setAttribute('aria-expanded', 'false');
+          nav.hidden = true;
+        }
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && mq.matches && btn.getAttribute('aria-expanded') === 'true') {
+          btn.setAttribute('aria-expanded', 'false');
+          nav.hidden = true;
+          btn.focus();
+        }
+      });
+      mq.addEventListener('change', sync);
+      sync();
+    })();
+  </script>
 </body>
 </html>

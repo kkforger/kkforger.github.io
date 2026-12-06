@@ -94,14 +94,14 @@
       background: linear-gradient(165deg, rgba(23, 27, 42, 0.92), rgba(18, 21, 32, 0.96));
       border: 1px solid var(--card-border);
       border-radius: 24px;
-      padding: 48px 36px 36px;
+      padding: clamp(28px, 6vw, 48px) clamp(20px, 5vw, 36px) clamp(24px, 5vw, 36px);
       text-align: center;
       box-shadow:
         0 28px 60px -15px rgba(0, 0, 0, 0.65),
         0 0 40px -12px rgba(99, 102, 241, 0.2);
     }
     .logo {
-      width: 210px;
+      width: clamp(160px, 42vw, 210px);
       height: auto;
       margin-bottom: 18px;
     }
@@ -181,24 +181,29 @@
     }
     .card-footer {
       margin-top: 28px;
-      padding-top: 20px;
+      padding-top: 16px;
       border-top: 1px solid var(--card-border);
       display: flex;
       justify-content: center;
-      gap: 18px;
+      gap: 6px 14px;
       flex-wrap: wrap;
-      font-size: 12.5px;
+      font-size: 13px;
     }
     .card-footer a {
       color: var(--text-muted);
       text-decoration: none;
       font-weight: 600;
+      padding: 8px 6px;
       transition: color 0.2s ease;
     }
     .card-footer a:hover { color: #FFFFFF; }
-    @media (max-width: 480px) {
-      .card { padding: 36px 22px 28px; }
-      .logo { width: 176px; }
+    @media (min-width: 640px) and (max-width: 1024px) {
+      .card { max-width: 580px; }
+    }
+    @media (max-width: 400px) {
+      .app { gap: 12px; padding: 14px; }
+      .app img { width: 44px; height: 44px; border-radius: 11px; }
+      .app-desc { font-size: 13px; }
     }
     @media (prefers-reduced-motion: reduce) {
       .app, .app-arrow { transition: none; }

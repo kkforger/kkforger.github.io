@@ -153,6 +153,27 @@
     .nav-links a[aria-current="page"] {
       color: #FFFFFF;
     }
+    .nav-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: #FFFFFF;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .nav-toggle:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(99, 102, 241, 0.45);
+    }
+    .nav-toggle:focus-visible {
+      outline: 2px solid var(--primary-light);
+      outline-offset: 2px;
+    }
     .page-shell {
       padding: 36px 20px 56px;
     }
@@ -211,7 +232,7 @@
     }
     .meta {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
       gap: 10px 18px;
       background: rgba(9, 10, 15, 0.5);
       border: 1px solid var(--border);
@@ -246,6 +267,7 @@
       color: #CBD5E1;
       font-size: 15px;
       margin-bottom: 12px;
+      overflow-wrap: anywhere;
     }
     ul {
       padding-left: 20px;
@@ -312,15 +334,54 @@
     .footer-links a:hover {
       color: #FFFFFF;
     }
-    @media (max-width: 600px) {
-      .page-shell {
-        padding: 22px 14px 40px;
-      }
+    @media (max-width: 900px) {
       .container {
-        padding: 26px 20px;
+        padding: 32px 28px;
+      }
+    }
+    @media (max-width: 720px) {
+      .nav-toggle {
+        display: inline-flex;
       }
       .nav-links {
-        gap: 10px 14px;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        padding-top: 10px;
+        border-top: 1px solid rgba(148, 163, 184, 0.12);
+      }
+      .nav-links[hidden] {
+        display: none;
+      }
+      .nav-links a {
+        padding: 11px 10px;
+        border-radius: 10px;
+        font-size: 14.5px;
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+      }
+      .nav-links a:hover {
+        background: rgba(255, 255, 255, 0.05);
+      }
+    }
+    @media (max-width: 600px) {
+      .page-shell {
+        padding: 20px 14px 40px;
+      }
+      .container {
+        padding: 24px 18px;
+        border-radius: 18px;
+      }
+      .back-link {
+        min-height: 40px;
+      }
+      .footer-links {
+        gap: 8px 16px;
+      }
+      .footer-links a {
+        padding: 8px 2px;
       }
     }
     @media print {
@@ -339,7 +400,10 @@
         <img src="icon-512.png" alt="AIO Tracker logo" class="brand-img" width="34" height="34">
         AIO Tracker
       </a>
-      <div class="nav-links">
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <div class="nav-links" id="primary-nav">
         <a href="./">Home</a>
         <a href="privacy.html" aria-current="page">Privacy Policy</a>
         <a href="terms.html">Terms of Service</a>
@@ -449,5 +513,41 @@
     </footer>
   </main>
   </div>
+  <script>
+    (function () {
+      var btn = document.querySelector('.nav-toggle');
+      var nav = document.getElementById('primary-nav');
+      if (!btn || !nav) return;
+      var mq = window.matchMedia('(max-width: 720px)');
+      function sync() {
+        if (mq.matches) {
+          nav.hidden = btn.getAttribute('aria-expanded') !== 'true';
+        } else {
+          nav.hidden = false;
+          btn.setAttribute('aria-expanded', 'false');
+        }
+      }
+      btn.addEventListener('click', function () {
+        var open = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', String(!open));
+        nav.hidden = open;
+      });
+      nav.addEventListener('click', function (e) {
+        if (e.target.closest('a') && mq.matches) {
+          btn.setAttribute('aria-expanded', 'false');
+          nav.hidden = true;
+        }
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && mq.matches && btn.getAttribute('aria-expanded') === 'true') {
+          btn.setAttribute('aria-expanded', 'false');
+          nav.hidden = true;
+          btn.focus();
+        }
+      });
+      mq.addEventListener('change', sync);
+      sync();
+    })();
+  </script>
 </body>
 </html>
